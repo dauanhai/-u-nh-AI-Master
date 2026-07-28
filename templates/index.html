@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Đậu Ánh AI Master Branded Photo</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<div class="gate" id="gateOverlay">
+  <form class="gate-card" id="gateForm">
+    <div class="mark" style="margin:0 0 14px;">AI 5 phút</div>
+    <h1>Đậu Ánh AI Master Branded Photo</h1>
+    <p>Nhập mã truy cập để dùng thử app.</p>
+    <input type="text" id="gateCodeInput" placeholder="Mã truy cập" autocomplete="off" autocapitalize="off" />
+    <button class="btn-primary" type="submit">Vào dùng</button>
+    <div class="status-msg" id="gateStatus"></div>
+  </form>
+</div>
+
+<div class="wrap" id="appRoot" style="display:none;">
+
+  <div class="topbar">
+    <div class="brand">
+      <h1>Đậu Ánh AI Master Branded Photo</h1>
+      <span class="mark">AI 5 phút</span>
+    </div>
+    <button class="icon-btn" id="settingsToggle" type="button">Cài đặt</button>
+  </div>
+  <p class="subtitle" style="margin-top:-14px;margin-bottom:20px;">
+    Đưa ảnh + nội dung vào, AI tự lấy headline &amp; từ khoá, chèn thẳng lên ảnh theo đúng mẫu thương hiệu.
+  </p>
+
+  <div class="card" id="settingsPanel" style="margin-bottom:18px;">
+    <div class="step-head">
+      <h2>Cài đặt</h2>
+    </div>
+    <div id="settingsBanner" class="settings-banner"></div>
+    <div class="settings-panel" id="settingsBody">
+      <div class="field" id="apiKeyField">
+        <label for="apiKeyInput">Anthropic API key (để AI tự trích headline)</label>
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" />
+        <p class="field-note">
+          Lấy key tại console.anthropic.com. Key chỉ lưu trong file <code>config.json</code> trên máy bạn,
+          không gửi đi đâu khác ngoài gọi thẳng tới Claude API.
+        </p>
+      </div>
+      <p class="field-note" id="apiKeyManagedNote" style="display:none;">
+        API key cho tính năng AI đã được người tạo app cấu hình sẵn trên server — bạn không cần nhập gì ở đây.
+      </p>
+      <div class="field">
+        <label for="badgeDefaultInput">Badge mặc định (góc dưới phải ảnh)</label>
+        <input type="text" id="badgeDefaultInput" placeholder="phongmenlyai.com" />
+      </div>
+      <div class="row">
+        <button class="btn-primary" id="saveSettingsBtn" type="button">Lưu cài đặt</button>
+        <button class="btn-secondary" id="clearKeyBtn" type="button">Xoá API key</button>
+      </div>
+      <div class="status-msg" id="settingsStatus"></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="steps">
+
+      <div class="card">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <h2>Tải ảnh lên</h2>
+        </div>
+        <p class="step-hint">Ảnh chân dung, ảnh sự kiện, ảnh làm việc... định dạng JPG/PNG.</p>
+        <div class="dropzone" id="dropzone" tabindex="0">
+          <div class="dz-title">Kéo thả ảnh vào đây, hoặc bấm để chọn</div>
+          <div class="dz-sub">Trên điện thoại: chọn từ thư viện hoặc chụp mới</div>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none" />
+        <div class="photo-preview" id="photoPreview">
+          <img id="photoThumb" alt="" />
+          <span class="name" id="photoName"></span>
+          <button class="link-btn" id="changePhotoBtn" type="button">Đổi ảnh khác</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <h2>Dán nội dung</h2>
+        </div>
+        <p class="step-hint">
+          Dán nguyên bài viết dài, hoặc gõ thẳng 1 headline ngắn — AI sẽ tự chọn câu hay nhất và từ khoá để tô neon.
+        </p>
+        <div class="field">
+          <textarea id="contentInput" rows="6" placeholder="Dán caption / bài viết / script tại đây..."></textarea>
+        </div>
+        <div class="row">
+          <button class="btn-primary" id="extractBtn" type="button">
+            <span class="spinner" id="extractSpinner"></span>
+            Tự động lấy từ khoá bằng AI
+          </button>
+        </div>
+        <div class="status-msg" id="extractStatus"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <h2>Headline &amp; từ khoá nổi bật</h2>
+        </div>
+        <p class="step-hint">Sửa lại nếu AI chọn chưa đúng ý — ảnh xem trước cập nhật ngay.</p>
+        <div class="field">
+          <label for="headlineInput">Headline (tối đa ~9 từ để đẹp)</label>
+          <input type="text" id="headlineInput" placeholder="Ví dụ: Bạn không cần code để xây AI agent" />
+        </div>
+        <div class="field">
+          <label for="keywordInput">Từ khoá tô neon (phải là 1 cụm nằm trong headline ở trên)</label>
+          <input type="text" id="keywordInput" placeholder="Ví dụ: xây AI agent" />
+        </div>
+        <div class="field">
+          <label for="badgeInput">Badge góc dưới phải</label>
+          <input type="text" id="badgeInput" placeholder="phongmenlyai.com" />
+        </div>
+        <div class="headline-live" id="headlineLive" style="display:none;"></div>
+      </div>
+
+    </div>
+
+    <div class="preview-col">
+      <div class="card">
+        <div class="step-head">
+          <span class="step-num">4</span>
+          <h2>Xem trước &amp; tải xuống</h2>
+        </div>
+        <div class="preview-frame" id="previewFrame">
+          <div class="preview-empty" id="previewEmpty">Tải ảnh lên và nhập headline để xem trước tại đây.</div>
+          <img id="previewImg" alt="Ảnh xem trước" style="display:none;" />
+          <div class="preview-loading" id="previewLoading"><span class="spinner show"></span></div>
+        </div>
+        <div class="status-msg" id="renderStatus"></div>
+        <div class="preview-actions">
+          <button class="btn-primary" id="downloadBtn" type="button" disabled>Tải ảnh xuống</button>
+          <button class="btn-secondary" id="resetBtn" type="button">Làm ảnh mới</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
