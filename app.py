@@ -31,12 +31,14 @@ from flask import Flask, jsonify, render_template, request, send_file, session
 import branded_overlay as bo
 
 BASE_DIR = Path(__file__).resolve().parent
+app = Flask(__name__)
+# Luon doc lai template moi nhat tu dia - tranh giao dien "cu" bi ket lai trong
+# bo nho khi server chay lien tuc qua nhieu lan sua code.
+app.config["TEMPLATES_AUTO_RELOAD"] = True
 CONFIG_PATH = BASE_DIR / "config.json"
 DEFAULT_PORT = 5000
 DAILY_AI_LIMIT = int(os.environ.get("DAILY_AI_LIMIT", "30"))
 IS_HOSTED = bool(os.environ.get("RENDER") or os.environ.get("IS_HOSTED"))
-
-app = Flask(__name__)
 
 DEFAULT_MODEL = "claude-haiku-4-5-20251001"
 
