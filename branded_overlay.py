@@ -28,7 +28,7 @@ NEON = (216, 255, 61)                 # neon vang-chanh, dung cho tu khoa trong 
 WHITE = (255, 255, 255)
 BADGE_BG_COLOR = WHITE                # badge nen trang
 BADGE_TEXT_COLOR = (15, 15, 15)       # chu badge den
-DEFAULT_BADGE_TEXT = "phongmenlyai.com"
+DEFAULT_BADGE_TEXT = "Dauanhai"
 
 HEADLINE_FONT_SIZE = 72
 HEADLINE_MIN_FONT_SIZE = 42           # tu dong thu nho de KHONG bao gio qua 2 dong
